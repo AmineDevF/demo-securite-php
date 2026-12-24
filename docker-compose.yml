@@ -1,0 +1,24 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8080:80"   # accessible seulement depuis ta machine
+    volumes:
+      - .:/var/www/html:ro
+    environment:
+      DB_HOTE: base
+      DEMO_DOCKER: "1"
+    depends_on:
+      base:
+        condition: service_healthy
+  base:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: demo_securite
+      MARIADB_USER: demo
+      MARIADB_PASSWORD: demo
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      retries: 30

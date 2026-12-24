@@ -1,0 +1,7 @@
+input + div { margin-top: 10px; }
+body { margin: 0; padding: 14px; font: 15px/1.5 system-ui, sans-serif; color: #1d2733; background: #fff; overflow-wrap: anywhere; }
+p { margin: 8px 0; }
+input { font: inherit; padding: 6px 8px; border: 1px solid #aab3bd; border-radius: 4px; width: 100%; box-sizing: border-box; }
+article { padding: 8px 0; border-bottom: 1px solid #dfe3e8; }
+a { color: #1f4f9c; }
+.serveur { margin-top: 16px; font-size: 13px; color: #56616d; }
